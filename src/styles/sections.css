@@ -1,0 +1,885 @@
+/* ============================================================
+   OPENING — the punycode decode
+   ============================================================ */
+
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #050403;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.opening__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.opening__url {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: clamp(0.7rem, 0.95vw, 0.9rem);
+  letter-spacing: 0.34em;
+  color: #6e665a;
+  white-space: nowrap;
+  transform: translateY(0);
+}
+
+.opening__code {
+  position: absolute;
+  display: flex;
+  font-family: var(--mono);
+  font-size: clamp(0.7rem, 0.95vw, 0.9rem);
+  letter-spacing: 0.34em;
+  color: #b9ae9c;
+  white-space: pre;
+}
+
+.opening__char {
+  position: absolute;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: 1;
+  color: #1a1613;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.opening__punch {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: #050403;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   CHAPTER SHELL
+   ============================================================ */
+
+.chapter {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.pin {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ============================================================
+   一 · 身
+   ============================================================ */
+
+.vision {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.vision__img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  filter: saturate(0.78) contrast(1.04) brightness(0.82);
+  will-change: transform, filter;
+}
+
+.vision__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 5, 4, 0.72) 0%, transparent 34%),
+    linear-gradient(0deg, rgba(6, 5, 4, 0.9) 0%, transparent 62%);
+}
+
+.vision__body {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(3rem, 12vh, 9rem);
+  width: min(46rem, 62vw);
+  z-index: 3;
+}
+
+.vision__kicker {
+  display: block;
+  margin-bottom: 1.6rem;
+}
+
+.vision__line {
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-size: clamp(1.85rem, 4.6vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  filter: blur(7px);
+  opacity: 0.2;
+}
+
+.vision__line + .vision__line {
+  margin-top: 0.28em;
+}
+
+.vision__aside {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 100%;
+  width: min(30vw, 22rem);
+  padding: clamp(4rem, 11vh, 8rem) var(--edge);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  background: linear-gradient(
+    270deg,
+    rgba(8, 7, 6, 0.82) 0%,
+    rgba(8, 7, 6, 0.42) 46%,
+    rgba(8, 7, 6, 0) 100%
+  );
+  font-family: var(--serif);
+  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.26em;
+  color: color-mix(in oklab, var(--fg) 78%, var(--bg));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vision__aside p {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  max-height: 100%;
+}
+
+/* --- blinds --- */
+
+.blinds {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.blinds__rows {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+}
+
+.blinds__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: var(--edge);
+  border-top: 1px solid color-mix(in oklab, var(--fg) 7%, transparent);
+  overflow: hidden;
+}
+
+.blinds__row:last-child {
+  border-bottom: 1px solid color-mix(in oklab, var(--fg) 7%, transparent);
+}
+
+.blinds__line {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.blinds__shutter {
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/skin-macro.jpg');
+  background-repeat: no-repeat;
+  filter: saturate(0.55) brightness(0.52) contrast(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  will-change: transform;
+}
+
+.blinds__shutter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+}
+
+/* --- smell --- */
+
+.smell {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(6rem, 16vh, 12rem) var(--edge);
+  align-items: center;
+}
+
+.smell__figure {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  align-self: center;
+}
+
+.smell__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) contrast(1.08) brightness(0.72);
+  transform: scale(1.14);
+}
+
+.smell__figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 120px 40px rgba(8, 7, 6, 0.85);
+}
+
+.smell__caption {
+  margin-top: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+.smell__body {
+  justify-self: center;
+  width: min(26em, 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.smell__body .lede {
+  margin-bottom: 2rem;
+}
+
+/* --- mind --- */
+
+.mind {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15vh var(--edge) 8vh;
+}
+
+.mind__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.45rem, 3.1vw, 2.3rem);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--fg);
+}
+
+.mind__stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.mind__line {
+  position: absolute;
+  width: min(30em, 74vw);
+  text-align: center;
+  text-wrap: pretty;
+  line-break: strict;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 2.15;
+  color: color-mix(in oklab, var(--fg) 86%, var(--bg));
+  opacity: 0;
+}
+
+/* ============================================================
+   二 · 字 — horizontal
+   ============================================================ */
+
+.horiz {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.horiz__track {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding: 0 var(--edge);
+  gap: clamp(3rem, 9vw, 12rem);
+  will-change: transform;
+}
+
+.horiz__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: color-mix(in oklab, var(--fg) 18%, transparent);
+  z-index: 0;
+}
+
+.glyph {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+  height: 100vh;
+  padding: clamp(6rem, 16vh, 10rem) 0 clamp(4rem, 10vh, 7rem);
+  z-index: 1;
+}
+
+.glyph__figure {
+  position: relative;
+  width: clamp(15rem, 37vh, 28rem);
+  aspect-ratio: 1;
+  background: var(--fg);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  will-change: clip-path, transform;
+}
+
+.glyph--accent .glyph__figure {
+  background: var(--accent);
+}
+
+.glyph__caption {
+  margin-top: 2.4rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+  max-width: 30ch;
+}
+
+.glyph__era {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.glyph__note {
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.95;
+  color: color-mix(in oklab, var(--fg) 76%, var(--bg));
+}
+
+.glyph__big {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1;
+  color: var(--fg);
+}
+
+.glyph--prose {
+  width: min(30rem, 60vw);
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+  padding: 0;
+}
+
+.glyph--prose .glyph__note {
+  opacity: 1;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 2;
+}
+
+.glyph--prose .glyph__era {
+  margin-bottom: 1.6rem;
+}
+
+.horiz__foot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(2.4rem, 7vh, 4.5rem);
+  z-index: 3;
+  width: min(30em, 80vw);
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  color: color-mix(in oklab, var(--fg) 72%, var(--bg));
+}
+
+.glyph__stack {
+  position: relative;
+  width: clamp(14rem, 34vh, 26rem);
+  aspect-ratio: 1;
+}
+
+.glyph__stack > .glyph__figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+/* ============================================================
+   三 · 俗 — vertical slips
+   ============================================================ */
+
+.ritual {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.ritual__bg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.2) contrast(1.15) brightness(0.82);
+  will-change: transform;
+}
+
+.ritual__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 80% at 50% 50%, rgba(233, 224, 208, 0.12), rgba(206, 193, 172, 0.92) 100%),
+    linear-gradient(90deg, rgba(215, 203, 182, 0.9), transparent 20%, transparent 80%, rgba(215, 203, 182, 0.9));
+}
+
+.slips {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  gap: clamp(1.1rem, 1.8vw, 2rem);
+  padding: 0 var(--edge);
+  will-change: transform;
+}
+
+.slip {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(4.6rem, 7vw, 6.4rem);
+  height: 74vh;
+  padding: 2.2rem 0 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.34)),
+    linear-gradient(180deg, #c9a86d, #b08d55 44%, #c2a068 78%, #9c7c49);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 240, 200, 0.16),
+    0 22px 60px rgba(0, 0, 0, 0.5);
+  color: #241a0f;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-indent: 0;
+  overflow: hidden;
+}
+
+.slip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(90, 62, 28, 0.14) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.slip--wide {
+  width: clamp(15rem, 23vw, 21rem);
+  justify-content: flex-start;
+  padding: 2.6rem 2rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.9;
+}
+
+.slip--plate {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  writing-mode: horizontal-tb;
+  color: var(--fg);
+}
+
+.slip--plate img {
+  width: auto;
+  max-width: 46vw;
+  height: 68vh;
+  object-fit: contain;
+  filter: saturate(0.58) contrast(1.02) brightness(0.97);
+}
+
+.plate__cap {
+  margin-top: 1rem;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  color: rgba(48, 38, 26, 0.66);
+  max-width: 34ch;
+}
+
+.seal {
+  position: absolute;
+  left: 52%;
+  transform: translateX(-50%) scale(0) rotate(-14deg);
+  bottom: 1.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  background: #9c3b2e;
+  color: #f2e6d4;
+  font-family: var(--seal, var(--serif));
+  font-size: 1.35rem;
+  font-weight: 500;
+  border-radius: 2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+}
+
+.ritual__title {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(2.4rem, 7vh, 4.5rem);
+  z-index: 3;
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  letter-spacing: 0.3em;
+  color: rgba(48, 38, 26, 0.42);
+}
+
+/* ============================================================
+   四 · 网
+   ============================================================ */
+
+.copies {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  padding: 0;
+}
+
+.copy {
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: clamp(0.8rem, 1.6vw, 1.5rem);
+  color: color-mix(in oklab, var(--fg) 62%, var(--bg));
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.copies__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--edge);
+  background: radial-gradient(
+    60% 60% at 50% 50%,
+    color-mix(in oklab, var(--bg) 88%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.copies__line {
+  opacity: 0;
+  transform: translateY(28px);
+  font-size: clamp(1.5rem, 3.6vw, 3rem);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+  line-break: strict;
+  width: min(16.5em, 82vw);
+}
+
+.danmaku {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  gap: clamp(0.6rem, 1.4vh, 1.2rem);
+  padding: 0;
+}
+
+.danmaku__row {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  letter-spacing: 0.06em;
+  color: color-mix(in oklab, var(--fg) 46%, var(--bg));
+  will-change: transform;
+}
+
+.danmaku__row span {
+  padding: 0.35em 0.9em;
+  border: 1px solid color-mix(in oklab, var(--fg) 10%, transparent);
+  border-radius: 999px;
+}
+
+.count {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.count__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.count__text {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(4rem, 14vh, 9rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  z-index: 2;
+  width: min(46rem, 90vw);
+}
+
+.count__figure {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.14em;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 11vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  opacity: 0;
+}
+
+.count__approx {
+  font-family: var(--serif);
+  font-size: 0.4em;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  transform: translateY(-0.15em);
+}
+
+.count__unit {
+  display: block;
+  margin-top: 1.4rem;
+  font-family: var(--sans);
+  font-size: clamp(0.8rem, 1vw, 0.9rem);
+  letter-spacing: 0.3em;
+  color: var(--dim);
+  opacity: 0;
+}
+
+/* ============================================================
+   EXIT
+   ============================================================ */
+
+.exit {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.exit__hai {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 6rem);
+  color: var(--fg);
+  opacity: 0;
+  letter-spacing: 0.1em;
+}
+
+.exit__lights {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #050505;
+  opacity: 0;
+}
+
+.exit__colophon {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: clamp(2.4rem, 7vh, 4.2rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 4vw, 4rem);
+  z-index: 4;
+  opacity: 0;
+}
+
+.colophon__block + .colophon__block,
+.colophon__col p + .colophon__block {
+  margin-top: clamp(1rem, 2.4vh, 1.6rem);
+}
+
+.colophon__col h3 {
+  font-family: var(--sans);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  color: #6a655c;
+  margin-bottom: 1.1rem;
+}
+
+.colophon__col p {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  line-height: 1.95;
+  letter-spacing: 0.05em;
+  color: #8d877c;
+  margin-bottom: 0.65rem;
+  text-align: left;
+  word-break: break-all;
+}
+
+.exit__line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: color-mix(in oklab, var(--fg) 30%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .smell {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .smell__figure {
+    aspect-ratio: 3 / 2;
+  }
+  .mind__cols {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .vision__body {
+    width: auto;
+    right: var(--edge);
+  }
+  .vision__aside {
+    display: none;
+  }
+  .copies {
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+  }
+  .slip {
+    width: 3.8rem;
+    height: 62vh;
+    font-size: 0.82rem;
+  }
+  .slip--wide {
+    width: 15rem;
+  }
+  .slip--plate img {
+    width: 20rem;
+    height: 46vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision__line,
+  .vision__aside,
+  .glyph__note,
+  .glyph__figure,
+  .glyph__big,
+  .seal,
+  .copy,
+  .count__figure,
+  .count__unit,
+  .exit__hai,
+  .exit__credits {
+    filter: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}

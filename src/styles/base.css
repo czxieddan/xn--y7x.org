@@ -1,0 +1,367 @@
+@font-face {
+  font-family: 'Pig Serif SC';
+  src: url('/fonts/serif-sc.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pig Sans SC';
+  src: url('/fonts/sans-sc.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Pig Display';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pig Display';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0a0908;
+}
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e8dfd2;
+}
+@property --dim {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8a7d6c;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9c3b2e;
+}
+
+:root {
+  --serif: 'Pig Serif SC', 'Songti SC', 'Noto Serif CJK SC', serif;
+  --sans: 'Pig Sans SC', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --display: 'Pig Display', 'Pig Serif SC', Georgia, serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --bg: #0a0908;
+  --fg: #e8dfd2;
+  --dim: #8a7d6c;
+  --accent: #9c3b2e;
+
+  --pad: clamp(1.25rem, 5vw, 5.5rem);
+  --edge: clamp(1.25rem, 6vw, 7rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  --bg: #0a0908;
+  --fg: #e8dfd2;
+  --dim: #8a7d6c;
+  --accent: #9c3b2e;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.9;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  transition:
+    --bg 1.1s var(--ease),
+    --fg 1.1s var(--ease),
+    --dim 1.1s var(--ease),
+    --accent 1.1s var(--ease),
+    background-color 1.1s var(--ease),
+    color 1.1s var(--ease);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body[data-theme='earth'] {
+  --bg: #12100d;
+  --fg: #e6dccb;
+  --dim: #8d7f6b;
+  --accent: #a2532f;
+}
+
+body[data-theme='ink'] {
+  --bg: #0b0b0c;
+  --fg: #ded8cb;
+  --dim: #77726a;
+  --accent: #9c3b2e;
+}
+
+body[data-theme='paper'] {
+  --bg: #e9e0d0;
+  --fg: #201a15;
+  --dim: #6f6455;
+  --accent: #9c3b2e;
+}
+
+body[data-theme='net'] {
+  --bg: #08090b;
+  --fg: #d8dade;
+  --dim: #6d7278;
+  --accent: #4a6b86;
+}
+
+body[data-theme='night'] {
+  --bg: #050505;
+  --fg: #cfc9bf;
+  --dim: #5c574f;
+  --accent: #8c3529;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #f4ece0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- shared type ---------- */
+
+p {
+  text-wrap: pretty;
+}
+
+.body-text,
+.lede,
+.marginalia,
+.pullquote,
+.glyph__note,
+.plate__cap {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-break: strict;
+  word-break: normal;
+  hanging-punctuation: allow-end;
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.375rem);
+  line-height: 1.95;
+  font-weight: 300;
+  color: var(--fg);
+  max-width: 26em;
+}
+
+.body-text {
+  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+  line-height: 2.05;
+  font-weight: 300;
+  color: color-mix(in oklab, var(--fg) 84%, var(--bg));
+  max-width: 24em;
+}
+
+.body-text + .body-text {
+  margin-top: 1.5em;
+}
+
+.marginalia {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  max-width: 22ch;
+}
+
+.pullquote {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.cols-3 {
+  columns: 3;
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+  column-rule: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+}
+
+.cols-3 > p {
+  break-inside: avoid;
+}
+
+/* ---------- mask reveal primitives ---------- */
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.mask > span {
+  display: block;
+  will-change: transform;
+}
+
+.chars > span {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity, filter;
+}
+
+/* ---------- grain + vignette ---------- */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  animation: grain-drift 7s steps(6) infinite;
+}
+
+@keyframes grain-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-2%, 1%, 0); }
+  40% { transform: translate3d(1%, -2%, 0); }
+  60% { transform: translate3d(-1%, 2%, 0); }
+  80% { transform: translate3d(2%, 1%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 45%,
+    transparent 40%,
+    color-mix(in oklab, var(--bg) 70%, #000) 100%
+  );
+  opacity: 0.55;
+  transition: opacity 1s var(--ease);
+}
+
+/* ---------- progress hairline ---------- */
+
+.progress {
+  position: fixed;
+  right: clamp(0.85rem, 2.2vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 70;
+  height: 34vh;
+  width: 1px;
+  background: color-mix(in oklab, var(--fg) 16%, transparent);
+  pointer-events: auto;
+}
+
+.progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.progress__label {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+  writing-mode: vertical-rl;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  white-space: nowrap;
+}
+
+.progress:hover .progress__label {
+  opacity: 1;
+}
+
+/* ---------- helpers ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .cols-3 {
+    columns: 1;
+    column-rule: none;
+  }
+  .progress {
+    height: 22vh;
+    right: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
