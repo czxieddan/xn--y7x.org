@@ -1,0 +1,31 @@
+# AHCL Kit project configuration.
+schema = 1
+materials-directory = ".ahcl"
+languages:
+  - "javascript"
+
+[project]
+name = "xn--y7x.org"
+canonical-repository = "https://github.com/czxieddan/xn--y7x.org"
+canonical-branch = "main"
+right-holders:
+  - "czxieddan"
+contact = "czxieddan@gmail.com"
+adoption-date = "2026-12-03"
+
+[license]
+version = "1.2"
+enabled = true
+covered-scope = "the project as a whole"
+special-authorization-channel = ""
+
+[generation]
+strict-license-files = true
+
+[javascript]
+manifests:
+  - "package.json"
+managers:
+  - "npm"
+packages = []
+rules = []
