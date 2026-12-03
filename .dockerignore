@@ -1,0 +1,13 @@
+.git
+.gitignore
+.gitattributes
+.ahcl
+.ahclkitconfigs
+node_modules
+dist
+coverage
+*.log
+.env
+.env.*
+.vscode
+.idea
