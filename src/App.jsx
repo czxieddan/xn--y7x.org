@@ -124,13 +124,36 @@ const maskStyle = (src) => ({
   maskImage: `url(${src})`,
 })
 
+const PER_LINE = 14
+
+function balance(text) {
+  const chars = [...text]
+  if (chars.length <= PER_LINE) return [text]
+  const lines = Math.ceil(chars.length / PER_LINE)
+  const out = []
+  let index = 0
+  for (let i = 0; i < lines; i += 1) {
+    const remainingLines = lines - i
+    const take = Math.ceil((chars.length - index) / remainingLines)
+    out.push(chars.slice(index, index + take).join(''))
+    index += take
+  }
+  return out
+}
+
 function Glyph({ g }) {
   return (
     <article className={`glyph${g.accent ? ' glyph--accent' : ''}`}>
       <div className="glyph__figure" style={maskStyle(g.src)} />
       <div className="glyph__caption">
         <span className="glyph__era">{g.era}</span>
-        <p className="glyph__note">{g.note}</p>
+        <p className="glyph__note">
+          {balance(g.note).map((line, i) => (
+            <span key={i} className="glyph__inline" style={{ width: `${[...line].length}em` }}>
+              {line}
+            </span>
+          ))}
+        </p>
       </div>
     </article>
   )
@@ -178,9 +201,12 @@ function ChapterRitual() {
         <img className="ritual__bg" src="/img/bamboo-slips.jpg" alt="" aria-hidden="true" />
         <div className="ritual__veil" aria-hidden="true" />
         <div className="slips">
-          {slips.map((s, i) => (
-            <Slip key={i} s={s} />
-          ))}
+          {slips
+            .slice()
+            .reverse()
+            .map((s, i) => (
+              <Slip key={i} s={s} />
+            ))}
         </div>
       </div>
     </section>

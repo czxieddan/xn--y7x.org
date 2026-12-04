@@ -211,8 +211,26 @@ function glyphChapter(root) {
 function ritualChapter(root) {
   const section = root.querySelector('.ritual')
   const track = root.querySelector('.slips')
-  const tween = horizontal({ section, track })
-  if (!tween) return
+  if (!section || !track) return
+
+  const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
+  const tween = gsap.fromTo(
+    track,
+    { x: () => -distance() },
+    {
+      x: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => '+=' + distance(),
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+      },
+    },
+  )
 
   const bg = root.querySelector('.ritual__bg')
   if (bg) {
