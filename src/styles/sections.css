@@ -868,12 +868,24 @@
     height: 62vh;
     font-size: 0.82rem;
   }
-  .slip--wide {
-    width: 15rem;
+  /* the plate is a figure, not a slip: it must not inherit the narrow
+     strip width above, or overflow:hidden crops the object to a sliver */
+  .slip--plate {
+    width: auto;
+    height: auto;
+    font-size: 1rem;
   }
   .slip--plate img {
-    width: 20rem;
-    height: 46vh;
+    width: auto;
+    max-width: 82vw;
+    height: 44vh;
+  }
+  .plate__cap {
+    max-width: 82vw;
+    font-size: 0.625rem;
+  }
+  .slip--wide {
+    width: 15rem;
   }
 }
 
