@@ -309,8 +309,16 @@
   place-items: center;
 }
 
+.mind__inline {
+  display: block;
+  text-wrap: pretty;
+}
+
 .mind__line {
   position: absolute;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
   width: min(30em, 74vw);
   text-align: center;
   text-wrap: pretty;
@@ -358,7 +366,7 @@
   align-items: center;
   justify-items: center;
   height: 100vh;
-  padding: clamp(6rem, 16vh, 10rem) 0 clamp(4rem, 10vh, 7rem);
+  padding: clamp(6rem, 15vh, 9rem) 0 clamp(8.5rem, 21vh, 14rem);
   z-index: 1;
 }
 
@@ -402,16 +410,14 @@
   line-height: 1.95;
   color: color-mix(in oklab, var(--fg) 76%, var(--bg));
   text-align: center;
+  text-wrap: pretty;
 }
 
 .glyph__inline {
   display: block;
   margin-inline: auto;
-  text-align: justify;
-  text-align-last: justify;
-  text-justify: inter-ideograph;
+  text-wrap: pretty;
   line-break: strict;
-  white-space: pre;
 }
 
 .glyph__big {

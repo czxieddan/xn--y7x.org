@@ -192,9 +192,9 @@ function mindStage(root) {
     scrollTrigger: { trigger: mind, start: 'top top', end: '+=340%', pin: true, scrub: 1, anticipatePin: 1 },
   })
   lines.forEach((line, i) => {
-    tl.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, i * 1.05)
+    tl.fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power2.out' }, i * 1.2)
     if (i < lines.length - 1) {
-      tl.to(line, { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, i * 1.05 + 0.95)
+      tl.to(line, { opacity: 0, duration: 0.5, ease: 'power2.in' }, i * 1.2 + 1)
     }
   })
   tl.to({}, { duration: 0.8 })

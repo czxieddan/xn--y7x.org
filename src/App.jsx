@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { initExperience } from './lib/experience.js'
-import { glyphs, slips, danmaku, copies, blinds } from './lib/content.js'
+import { glyphs, slips, danmaku, copies, blinds, mindLines } from './lib/content.js'
 
 function Split({ text }) {
   return (
@@ -101,18 +101,15 @@ function ChapterBody() {
           <Split text="这些事它都不会说：" />
         </p>
         <div className="mind__stage">
-          <p className="mind__line">
-            有人教猪把操纵杆推到指定位置。它学会了，成功率和狗差不多。也有人让它照镜子，脸上涂了标记的猪会去蹭自己的额头。
-          </p>
-          <p className="mind__line">
-            实验样本很少，结论一直有争议。学界不急着承认，猪也不替自己辩护。它只是又低下头，继续拱那块土。
-          </p>
-          <p className="mind__line">
-            一头母猪产仔后会哼一种有节奏的调子。仔猪在十几头母猪的叫声里，认得出自己母亲那一段。没人教过它们。
-          </p>
-          <p className="mind__line">
-            它不会说自己的名字。这个名字是人替它起的。
-          </p>
+          {mindLines.map((lines, i) => (
+            <p className="mind__line" key={i}>
+              {lines.map((line, j) => (
+                <span className="mind__inline" key={j}>
+                  {line}
+                </span>
+              ))}
+            </p>
+          ))}
         </div>
       </div>
     </section>
@@ -124,23 +121,6 @@ const maskStyle = (src) => ({
   maskImage: `url(${src})`,
 })
 
-const PER_LINE = 14
-
-function balance(text) {
-  const chars = [...text]
-  if (chars.length <= PER_LINE) return [text]
-  const lines = Math.ceil(chars.length / PER_LINE)
-  const out = []
-  let index = 0
-  for (let i = 0; i < lines; i += 1) {
-    const remainingLines = lines - i
-    const take = Math.ceil((chars.length - index) / remainingLines)
-    out.push(chars.slice(index, index + take).join(''))
-    index += take
-  }
-  return out
-}
-
 function Glyph({ g }) {
   return (
     <article className={`glyph${g.accent ? ' glyph--accent' : ''}`}>
@@ -148,8 +128,8 @@ function Glyph({ g }) {
       <div className="glyph__caption">
         <span className="glyph__era">{g.era}</span>
         <p className="glyph__note">
-          {balance(g.note).map((line, i) => (
-            <span key={i} className="glyph__inline" style={{ width: `${[...line].length}em` }}>
+          {g.note.map((line, i) => (
+            <span key={i} className="glyph__inline">
               {line}
             </span>
           ))}
